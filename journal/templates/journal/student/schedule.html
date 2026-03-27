@@ -1,0 +1,346 @@
+{% extends "journal/base.html" %}
+
+{% block title %}Мое расписание{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0"><i class="fas fa-calendar-alt"></i> Мое расписание</h4>
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-light btn-sm active">Неделя</button>
+                    <button type="button" class="btn btn-light btn-sm">Месяц</button>
+                    <button type="button" class="btn btn-light btn-sm">
+                        <i class="fas fa-print"></i> Печать
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Навигация по неделям -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <button class="btn btn-outline-primary">
+                        <i class="fas fa-chevron-left"></i> Прошлая неделя
+                    </button>
+                    <h5 class="mb-0">11-17 декабря 2024</h5>
+                    <button class="btn btn-outline-primary">
+                        Следующая неделя <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Расписание по дням -->
+                <div class="table-responsive">
+                    <table class="table table-bordered text-center">
+                        <thead class="table-dark">
+                            <tr>
+                                <th style="width: 15%">Время</th>
+                                <th>Понедельник</th>
+                                <th>Вторник</th>
+                                <th>Среда</th>
+                                <th>Четверг</th>
+                                <th>Пятница</th>
+                                <th>Суббота</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Урок 1 -->
+                            <tr>
+                                <td class="bg-light fw-bold">08:30 - 09:15</td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card math">
+                                        <strong>Математика</strong>
+                                        <small class="d-block">Каб. 301</small>
+                                        <small class="d-block">Иванова М.П.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card physics">
+                                        <strong>Физика</strong>
+                                        <small class="d-block">Каб. 205</small>
+                                        <small class="d-block">Петров С.И.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card math">
+                                        <strong>Математика</strong>
+                                        <small class="d-block">Каб. 301</small>
+                                        <small class="d-block">Иванова М.П.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card english">
+                                        <strong>Английский</strong>
+                                        <small class="d-block">Каб. 107</small>
+                                        <small class="d-block">Смирнова Е.К.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card literature">
+                                        <strong>Литература</strong>
+                                        <small class="d-block">Каб. 212</small>
+                                        <small class="d-block">Сидорова А.В.</small>
+                                    </div>
+                                </td>
+                                <td class="bg-light text-muted">
+                                    <small>Нет урока</small>
+                                </td>
+                            </tr>
+                            
+                            <!-- Урок 2 -->
+                            <tr>
+                                <td class="bg-light fw-bold">09:25 - 10:10</td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card history">
+                                        <strong>История</strong>
+                                        <small class="d-block">Каб. 115</small>
+                                        <small class="d-block">Козлов В.П.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card math">
+                                        <strong>Математика</strong>
+                                        <small class="d-block">Каб. 301</small>
+                                        <small class="d-block">Иванова М.П.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card physics">
+                                        <strong>Физика</strong>
+                                        <small class="d-block">Каб. 205</small>
+                                        <small class="d-block">Петров С.И.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card pe">
+                                        <strong>Физкультура</strong>
+                                        <small class="d-block">Спортзал</small>
+                                        <small class="d-block">Волков А.Н.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card english">
+                                        <strong>Английский</strong>
+                                        <small class="d-block">Каб. 107</small>
+                                        <small class="d-block">Смирнова Е.К.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card art">
+                                        <strong>Рисование</strong>
+                                        <small class="d-block">Каб. 201</small>
+                                        <small class="d-block">Ткаченко О.Л.</small>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Перемена -->
+                            <tr class="bg-light">
+                                <td colspan="7" class="text-center py-2">
+                                    <i class="fas fa-coffee"></i> Большая перемена (20 минут)
+                                </td>
+                            </tr>
+                            
+                            <!-- Урок 3 -->
+                            <tr>
+                                <td class="bg-light fw-bold">10:30 - 11:15</td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card literature">
+                                        <strong>Литература</strong>
+                                        <small class="d-block">Каб. 212</small>
+                                        <small class="d-block">Сидорова А.В.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card english">
+                                        <strong>Английский</strong>
+                                        <small class="d-block">Каб. 107</small>
+                                        <small class="d-block">Смирнова Е.К.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card chemistry">
+                                        <strong>Химия</strong>
+                                        <small class="d-block">Каб. 208</small>
+                                        <small class="d-block">Белова Т.М.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card history">
+                                        <strong>История</strong>
+                                        <small class="d-block">Каб. 115</small>
+                                        <small class="d-block">Козлов В.П.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card physics">
+                                        <strong>Физика</strong>
+                                        <small class="d-block">Каб. 205</small>
+                                        <small class="d-block">Петров С.И.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card music">
+                                        <strong>Музыка</strong>
+                                        <small class="d-block">Актовый зал</small>
+                                        <small class="d-block">Романова Л.С.</small>
+                                    </div>
+                                </td>
+                            </tr>
+                            
+                            <!-- Урок 4 -->
+                            <tr>
+                                <td class="bg-light fw-bold">11:25 - 12:10</td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card pe">
+                                        <strong>Физкультура</strong>
+                                        <small class="d-block">Спортзал</small>
+                                        <small class="d-block">Волков А.Н.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card chemistry">
+                                        <strong>Химия</strong>
+                                        <small class="d-block">Каб. 208</small>
+                                        <small class="d-block">Белова Т.М.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card history">
+                                        <strong>История</strong>
+                                        <small class="d-block">Каб. 115</small>
+                                        <small class="d-block">Козлов В.П.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card math">
+                                        <strong>Математика</strong>
+                                        <small class="d-block">Каб. 301</small>
+                                        <small class="d-block">Иванова М.П.</small>
+                                    </div>
+                                </td>
+                                <td class="lesson-cell">
+                                    <div class="lesson-card literature">
+                                        <strong>Литература</strong>
+                                        <small class="d-block">Каб. 212</small>
+                                        <small class="d-block">Сидорова А.В.</small>
+                                    </div>
+                                </td>
+                                <td class="bg-light text-muted">
+                                    <small>Кружок</small>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Легенда -->
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0"><i class="fas fa-info-circle"></i> Легенда</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-6 mb-2">
+                                        <span class="badge math-badge me-2">М</span> Математика
+                                    </div>
+                                    <div class="col-6 mb-2">
+                                        <span class="badge physics-badge me-2">Ф</span> Физика
+                                    </div>
+                                    <div class="col-6 mb-2">
+                                        <span class="badge literature-badge me-2">Л</span> Литература
+                                    </div>
+                                    <div class="col-6 mb-2">
+                                        <span class="badge history-badge me-2">И</span> История
+                                    </div>
+                                    <div class="col-6 mb-2">
+                                        <span class="badge english-badge me-2">А</span> Английский
+                                    </div>
+                                    <div class="col-6 mb-2">
+                                        <span class="badge pe-badge me-2">С</span> Физкультура
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0"><i class="fas fa-bell"></i> Ближайшие события</h6>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2">
+                                        <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                        <strong>Завтра:</strong> Контрольная по математике
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="fas fa-running text-success me-2"></i>
+                                        <strong>Пятница:</strong> Соревнования по баскетболу
+                                    </li>
+                                    <li>
+                                        <i class="fas fa-graduation-cap text-primary me-2"></i>
+                                        <strong>След. неделя:</strong> Родительское собрание
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.lesson-cell {
+    padding: 5px !important;
+    vertical-align: middle;
+}
+.lesson-card {
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+    height: 100%;
+    transition: transform 0.2s;
+}
+.lesson-card:hover {
+    transform: scale(1.02);
+}
+.lesson-card.math { background: linear-gradient(135deg, #4361ee, #3a0ca3); }
+.lesson-card.physics { background: linear-gradient(135deg, #4cc9f0, #4895ef); }
+.lesson-card.literature { background: linear-gradient(135deg, #f72585, #b5179e); }
+.lesson-card.history { background: linear-gradient(135deg, #7209b7, #560bad); }
+.lesson-card.english { background: linear-gradient(135deg, #ff9e00, #ff9100); }
+.lesson-card.chemistry { background: linear-gradient(135deg, #06d6a0, #05c793); }
+.lesson-card.pe { background: linear-gradient(135deg, #ef476f, #f83e5a); }
+.lesson-card.art { background: linear-gradient(135deg, #8338ec, #7b2cbf); }
+.lesson-card.music { background: linear-gradient(135deg, #ff006e, #fb5607); }
+
+/* Бейджи для легенды */
+.badge {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: bold;
+}
+.math-badge { background-color: #4361ee; color: white; }
+.physics-badge { background-color: #4cc9f0; color: white; }
+.literature-badge { background-color: #f72585; color: white; }
+.history-badge { background-color: #7209b7; color: white; }
+.english-badge { background-color: #ff9e00; color: white; }
+.pe-badge { background-color: #ef476f; color: white; }
+
+.table th {
+    background-color: #0d6efd;
+    color: white;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "journal/base.html" %}
+{% load static %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-50">
+    <div class="col-md-8 text-center">
+        <h1 class="display-4 mb-4">
+            <i class="fas fa-graduation-cap text-primary"></i>
+            Добро пожаловать в Школьный журнал
+        </h1>
+        <p class="lead mb-4">
+            Электронная система учета успеваемости для учеников, учителей и администрации
+        </p>
+        
+        <div class="row mt-5">
+            <div class="col-md-3 mb-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <i class="fas fa-user-graduate icon-large text-primary mb-3"></i>
+                        <h5>Ученикам</h5>
+                        <p>Просмотр оценок, расписания и посещаемости</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <i class="fas fa-chalkboard-teacher icon-large text-success mb-3"></i>
+                        <h5>Учителям</h5>
+                        <p>Выставление оценок и управление классами</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <i class="fas fa-user-cog icon-large text-warning mb-3"></i>
+                        <h5>Администраторам</h5>
+                        <p>Управление системой и пользователями</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <i class="fas fa-chart-bar icon-large text-info mb-3"></i>
+                        <h5>Директорам</h5>
+                        <p>Аналитика и отчеты по школе</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-5">
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-sign-in-alt"></i> Войти в систему
+            </a>
+            <a href="#" class="btn btn-outline-primary btn-lg">
+                <i class="fas fa-info-circle"></i> Подробнее
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,264 @@
+{% extends "journal/base.html" %}
+{% load static %}
+
+{% block title %}Кабинет ученика{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Левая колонка - профиль -->
+    <div class="col-md-3">
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white text-center">
+                <h5 class="mb-0"><i class="fas fa-user-circle"></i> Мой профиль</h5>
+            </div>
+            <div class="card-body text-center">
+                <div class="avatar-circle mb-3">
+                    <i class="fas fa-user-graduate fa-4x text-primary"></i>
+                </div>
+                <h4 class="mb-1">{{ user.first_name|default:user.username }}</h4>
+                <p class="text-muted mb-2">Ученик</p>
+                
+                {% if student %}
+                <div class="student-info">
+                    <p><i class="fas fa-users text-secondary"></i> <strong>Класс:</strong> {{ student.student_class.name }}</p>
+                    <p><i class="fas fa-id-card text-secondary"></i> <strong>ID:</strong> {{ user.username }}</p>
+                </div>
+                {% endif %}
+                
+                <div class="mt-4">
+                    <a href="#" class="btn btn-outline-primary btn-sm me-2">
+                        <i class="fas fa-cog"></i> Настройки
+                    </a>
+                    <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm">
+                        <i class="fas fa-sign-out-alt"></i> Выйти
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Быстрый доступ -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h6 class="mb-0"><i class="fas fa-bolt"></i> Быстрый доступ</h6>
+            </div>
+            <div class="card-body p-2">
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'student_grades' %}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-chart-line text-success"></i> Мои оценки
+                    </a>
+                    <a href="{% url 'student_schedule' %}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-calendar-alt text-primary"></i> Расписание
+                    </a>
+                    <a href="{% url 'calendar' %}" class="list-group-item list-group-item-action">
+                        <i class="fas fa-calendar text-warning"></i> Календарь событий
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <i class="fas fa-book text-info"></i> Домашние задания
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Правая колонка - основная информация -->
+    <div class="col-md-9">
+        <!-- Приветствие -->
+        <div class="card mb-4 bg-light border-0 shadow-sm">
+            <div class="card-body">
+                <h3 class="mb-3">Добро пожаловать, {{ user.first_name|default:"Ученик" }}!</h3>
+                <p class="lead">Сегодня: {% now "j F Y, l" %}</p>
+            </div>
+        </div>
+
+        <!-- Статистика в карточках -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center bg-success text-white shadow">
+                    <div class="card-body">
+                        <i class="fas fa-chart-line fa-2x mb-2"></i>
+                        <h5>Средний балл</h5>
+                        <h2>4.5</h2>
+                        <small>Из 5.0</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-primary text-white shadow">
+                    <div class="card-body">
+                        <i class="fas fa-check-circle fa-2x mb-2"></i>
+                        <h5>Посещаемость</h5>
+                        <h2>96%</h2>
+                        <small>За месяц</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-warning text-white shadow">
+                    <div class="card-body">
+                        <i class="fas fa-tasks fa-2x mb-2"></i>
+                        <h5>Задания</h5>
+                        <h2>3</h2>
+                        <small>На этой неделе</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-info text-white shadow">
+                    <div class="card-body">
+                        <i class="fas fa-exclamation-circle fa-2x mb-2"></i>
+                        <h5>События</h5>
+                        <h2>2</h2>
+                        <small>Ближайшие</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Последние оценки и расписание -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-star"></i> Последние оценки</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if grades %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Предмет</th>
+                                        <th>Оценка</th>
+                                        <th>Дата</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for grade in grades|slice:":5" %}
+                                    <tr>
+                                        <td>{{ grade.subject.name }}</td>
+                                        <td>
+                                            <span class="badge bg-{% if grade.grade >= 4 %}success{% elif grade.grade == 3 %}warning{% else %}danger{% endif %}">
+                                                {{ grade.grade }}
+                                            </span>
+                                        </td>
+                                        <td>{{ grade.date|date:"d.m.Y" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <a href="{% url 'student_grades' %}" class="btn btn-outline-success btn-sm">
+                            <i class="fas fa-arrow-right"></i> Все оценки
+                        </a>
+                        {% else %}
+                        <p class="text-muted">Оценок пока нет</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-clock"></i> Сегодняшние уроки</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if schedule %}
+                        <div class="list-group">
+                            {% for lesson in schedule|slice:":3" %}
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">{{ lesson.subject.name }}</h6>
+                                    <small>{{ lesson.time|time:"H:i" }}</small>
+                                </div>
+                                <p class="mb-1">
+                                    <i class="fas fa-door-open"></i> Кабинет {{ lesson.room }}
+                                    <br>
+                                    <i class="fas fa-user-tie"></i> {{ lesson.subject.teachers.first.get_full_name }}
+                                </p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <a href="{% url 'student_schedule' %}" class="btn btn-outline-primary btn-sm mt-3">
+                            <i class="fas fa-calendar-alt"></i> Полное расписание
+                        </a>
+                        {% else %}
+                        <p class="text-muted">Уроков сегодня нет</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ближайшие события -->
+        <div class="card mt-4 shadow-sm">
+            <div class="card-header bg-warning text-white">
+                <h5 class="mb-0"><i class="fas fa-calendar-day"></i> Ближайшие события</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card border-warning">
+                            <div class="card-body">
+                                <h6><i class="fas fa-exclamation-triangle text-warning"></i> Завтра</h6>
+                                <p class="mb-0">Контрольная по математике</p>
+                                <small class="text-muted">10:00, каб. 301</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-info">
+                            <div class="card-body">
+                                <h6><i class="fas fa-basketball-ball text-info"></i> Пятница</h6>
+                                <p class="mb-0">Спортивные соревнования</p>
+                                <small class="text-muted">14:00, спортзал</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-success">
+                            <div class="card-body">
+                                <h6><i class="fas fa-palette text-success"></i> Суббота</h6>
+                                <p class="mb-0">Кружок рисования</p>
+                                <small class="text-muted">11:00, каб. 201</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.avatar-circle {
+    width: 100px;
+    height: 100px;
+    background-color: #e3f2fd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+.student-info p {
+    margin-bottom: 5px;
+}
+.card {
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+.card:hover {
+    transform: translateY(-2px);
+}
+.list-group-item {
+    border: none;
+    padding: 10px 15px;
+}
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+</style>
+{% endblock %}

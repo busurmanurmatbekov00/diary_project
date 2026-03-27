@@ -1,0 +1,198 @@
+{% extends "journal/base.html" %}
+
+{% block title %}Мои оценки{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0"><i class="fas fa-chart-line"></i> Мои оценки</h4>
+                <div>
+                    <span class="badge bg-light text-dark me-2">Средний балл: 4.5</span>
+                    <button class="btn btn-light btn-sm">
+                        <i class="fas fa-download"></i> Экспорт
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Фильтры -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <select class="form-select">
+                            <option selected>Все предметы</option>
+                            <option>Математика</option>
+                            <option>Физика</option>
+                            <option>История</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select">
+                            <option selected>За все время</option>
+                            <option>За эту четверть</option>
+                            <option>За этот месяц</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-primary w-100">
+                            <i class="fas fa-filter"></i> Применить фильтры
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Таблица оценок -->
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Предмет</th>
+                                <th>Оценка</th>
+                                <th>Тип работы</th>
+                                <th>Учитель</th>
+                                <th>Дата</th>
+                                <th>Комментарий</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-calculator text-primary me-2"></i>
+                                    <strong>Математика</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success" style="font-size: 1em;">5</span>
+                                </td>
+                                <td>Контрольная работа</td>
+                                <td>Иванова М.П.</td>
+                                <td>15.12.2024</td>
+                                <td><small class="text-success">Отлично!</small></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-atom text-info me-2"></i>
+                                    <strong>Физика</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-warning" style="font-size: 1em;">4</span>
+                                </td>
+                                <td>Лабораторная работа</td>
+                                <td>Петров С.И.</td>
+                                <td>12.12.2024</td>
+                                <td><small class="text-warning">Хорошо, но есть ошибки</small></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-book text-success me-2"></i>
+                                    <strong>Литература</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success" style="font-size: 1em;">5</span>
+                                </td>
+                                <td>Сочинение</td>
+                                <td>Сидорова А.В.</td>
+                                <td>10.12.2024</td>
+                                <td><small class="text-success">Отличная работа!</small></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-globe-europe text-danger me-2"></i>
+                                    <strong>История</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-danger" style="font-size: 1em;">3</span>
+                                </td>
+                                <td>Тестирование</td>
+                                <td>Козлов В.П.</td>
+                                <td>05.12.2024</td>
+                                <td><small class="text-danger">Выучить даты</small></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <i class="fas fa-language text-warning me-2"></i>
+                                    <strong>Английский</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success" style="font-size: 1em;">5</span>
+                                </td>
+                                <td>Устный ответ</td>
+                                <td>Смирнова Е.К.</td>
+                                <td>01.12.2024</td>
+                                <td><small class="text-success">Превосходно!</small></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- График успеваемости -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Динамика успеваемости</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <!-- Простой график на CSS -->
+                                <div class="progress-chart mt-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Математика</span>
+                                        <span>4.8</span>
+                                    </div>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-success" style="width: 96%"></div>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between mb-2 mt-3">
+                                        <span>Физика</span>
+                                        <span>4.3</span>
+                                    </div>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-info" style="width: 86%"></div>
+                                    </div>
+                                    
+                                    <div class="d-flex justify-content-between mb-2 mt-3">
+                                        <span>История</span>
+                                        <span>3.8</span>
+                                    </div>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar bg-warning" style="width: 76%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-light">
+                                    <div class="card-body text-center">
+                                        <h4>Статистика</h4>
+                                        <div class="display-4 text-success">4.5</div>
+                                        <p class="mb-0">Средний балл</p>
+                                        <hr>
+                                        <p><i class="fas fa-arrow-up text-success"></i> Улучшение на 0.3 балла</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.table th {
+    background-color: #198754;
+    color: white;
+}
+.progress {
+    border-radius: 10px;
+}
+.progress-bar {
+    border-radius: 10px;
+}
+.badge {
+    font-size: 1.1em;
+    padding: 8px 12px;
+}
+</style>
+{% endblock %}
